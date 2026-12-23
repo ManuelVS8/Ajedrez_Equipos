@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ajedrez-siurot-v1';
+const CACHE_NAME = 'ajedrez-equipos-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.filter((cacheName) => {
-          return cacheName !== CACHE_NAME;
+          return (cacheName.startsWith('ajedrez-equipos-') || cacheName === 'ajedrez-siurot-v1') && cacheName !== CACHE_NAME;
         }).map((cacheName) => {
           return caches.delete(cacheName);
         })
